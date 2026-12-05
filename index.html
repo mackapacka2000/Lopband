@@ -11,103 +11,161 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Löpband – intervallpass</title>
 <style>
-:root{color-scheme:dark;--bg:#101b22;--panel:#1b2b34;--muted:#a8bac2;--white:#f5f8f9;--green:#5cdaa0;--blue:#69c8e8;--orange:#ffc56b;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#203944 0,#101b22 55%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;min-height:100dvh}
+:root{color-scheme:dark;--bg:#101b22;--panel:#1b2b34;--muted:#a8bac2;--white:#f5f8f9;--green:#5cdaa0;--blue:#69c8e8;--orange:#ffc56b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#203944 0,#101b22 58%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;min-height:100dvh}
 main{max-width:560px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;min-height:100vh;min-height:100dvh}
-header{display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;letter-spacing:.15em;font-weight:800;color:#c6d5da}.tag{font-size:11px;color:var(--muted);border:1px solid #3b505a;border-radius:99px;padding:6px 10px}
-.panel{background:rgba(27,43,52,.92);border:1px solid #334953;border-radius:22px;padding:20px;box-shadow:0 12px 35px #0003}
-.center{text-align:center}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:700}.phase{font-size:clamp(26px,7vw,38px);font-weight:850;letter-spacing:.03em;margin:8px 0 0}.clock{font-size:clamp(76px,21vw,112px);font-variant-numeric:tabular-nums;font-weight:750;letter-spacing:-.07em;line-height:1.05;margin:10px 0 14px}.hint{color:var(--muted);font-size:14px}
-.progress{height:9px;background:#344851;border-radius:20px;overflow:hidden;margin:18px 0 8px}.bar{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .15s linear}
+header{display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;letter-spacing:.15em;font-weight:850;color:#c6d5da}.tag{font-size:11px;color:var(--muted);border:1px solid #3b505a;border-radius:99px;padding:6px 10px}
+.panel{background:rgba(27,43,52,.94);border:1px solid #334953;border-radius:22px;padding:20px;box-shadow:0 12px 35px #0003}
+.center{text-align:center}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:750}.phase{font-size:clamp(26px,7vw,38px);font-weight:850;letter-spacing:.03em;margin:8px 0 0}.clock{font-size:clamp(76px,21vw,112px);font-variant-numeric:tabular-nums;font-weight:750;letter-spacing:-.07em;line-height:1.05;margin:10px 0 14px}.hint{color:var(--muted);font-size:14px}
+.progress{height:9px;background:#344851;border-radius:20px;overflow:hidden;margin:18px 0 8px}.bar{height:100%;width:0;background:var(--green);border-radius:20px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#14232b;border-radius:15px;padding:13px}.stat span{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;margin-bottom:5px}.stat strong{font-size:22px;font-variant-numeric:tabular-nums}
-.next{display:flex;justify-content:space-between;gap:10px;align-items:center}.next strong{font-size:16px;text-align:right}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button,.secondary button{border:0;border-radius:15px;padding:17px 12px;font-size:16px;font-weight:750;color:#102027;background:var(--green);min-height:58px}.controls .alt{background:#2a414c;color:var(--white);border:1px solid #49616b}.controls button:disabled{opacity:.4}
-.secondary{display:flex;gap:10px}.secondary button{flex:1;min-height:45px;padding:11px;background:transparent;color:#c7d5da;border:1px solid #405761;font-size:13px}
-.details{display:flex;flex-direction:column;gap:8px}.row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#14232b;color:#c6d5da;font-size:13px}.row.current{outline:1px solid var(--green);color:white}.row.done{opacity:.42}.row b{font-variant-numeric:tabular-nums}
+.next{display:flex;justify-content:space-between;gap:10px;align-items:center}.next strong{font-size:16px;text-align:right}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button,.secondary button,.pass-card button{border:0;border-radius:15px;padding:16px 12px;font-size:16px;font-weight:750;color:#102027;background:var(--green);min-height:56px}.controls .alt{background:#2a414c;color:var(--white);border:1px solid #49616b}.controls button:disabled{opacity:.4}
+.secondary{display:flex;gap:10px}.secondary button{flex:1;min-height:44px;padding:10px;background:transparent;color:#c7d5da;border:1px solid #405761;font-size:13px}
+.details{display:flex;flex-direction:column;gap:8px}.row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#14232b;color:#c6d5da;font-size:13px}.row.current{outline:1px solid var(--green);color:white}.row.done{opacity:.42}
 footer{text-align:center;color:#80959e;font-size:11px;margin-top:auto;padding-top:2px}
 body.run .phase{color:var(--green)}body.rest .phase{color:var(--blue)}body.walk .phase{color:var(--orange)}body.done .phase{color:var(--green)}
-@media(min-height:800px){main{justify-content:flex-start;gap:18px}.panel{padding:23px}}
+.hidden{display:none!important}
+.menu-title{text-align:center;padding:8px 0 2px}.menu-title h1{font-size:30px;letter-spacing:.08em;margin:4px 0}.menu-title p{margin:0;color:var(--muted);font-size:12px;letter-spacing:.14em;font-weight:700}
+.pass-list{display:flex;flex-direction:column;gap:13px}.pass-card{border:1px solid #405761;background:linear-gradient(145deg,#203944,#182831);border-radius:21px;padding:18px;display:flex;flex-direction:column;gap:9px}.pass-card:nth-child(2){background:linear-gradient(145deg,#243d4c,#1a2c36)}.pass-card:nth-child(3){background:linear-gradient(145deg,#3a344b,#242638)}
+.pass-top{display:flex;justify-content:space-between;align-items:center}.pass-number{font-size:11px;font-weight:850;letter-spacing:.14em;color:#c2d2d8}.pass-time{font-size:12px;color:#d0dce0;border:1px solid #637984;border-radius:99px;padding:5px 9px}.pass-card h2{margin:0;font-size:24px}.pass-card p{margin:0;color:#c3d2d8;font-size:13px;line-height:1.45}.pass-card button{width:100%;margin-top:4px}
+.back{background:transparent!important;color:#d6e1e4!important;border:1px solid #49616b!important}
 </style>
 </head>
 <body class="walk">
 <main>
-<header><div class="brand">LÖPBAND <span style="color:var(--green)">/ INTERVALL</span></div><div class="tag">PERSONLIGT PASS</div></header>
-<section class="panel center" aria-live="polite">
-  <div class="eyebrow" id="phaseLabel">UPPVÄRMNING</div>
-  <div class="phase" id="phase">PROMENAD</div>
-  <div class="clock" id="clock">05:00</div>
-  <div class="hint" id="subtext">Gör dig redo – tryck på Starta när du är på löpbandet</div>
-  <div class="progress"><div class="bar" id="bar"></div></div>
-  <div class="next"><span class="hint">NÄSTA MOMENT</span><strong id="next">Löpning · 01:10</strong></div>
+<header><div class="brand">LÖPBAND <span style="color:var(--green)">/ INTERVALL</span></div><div class="tag" id="headerTag">VÄLJ PASS</div></header>
+
+<section id="menu">
+  <div class="menu-title"><h1>DITT TRÄNINGSPASS</h1><p>VÄLJ NIVÅ OCH KOM IGÅNG</p></div>
+  <div class="pass-list" id="passList"></div>
+  <footer>Välj ett pass för att se intervallerna och starta timern.</footer>
 </section>
-<section class="stats">
-  <div class="stat"><span>BLOCK / REPETITION</span><strong id="rep">Uppvärmning</strong></div>
-  <div class="stat"><span>ÅTERSTÅENDE TOTALT</span><strong id="remaining">29:00</strong></div>
+
+<section id="workout" class="hidden">
+  <section class="panel center" aria-live="polite">
+    <div class="eyebrow" id="phaseLabel">UPPVÄRMNING</div>
+    <div class="phase" id="phase">PROMENAD</div>
+    <div class="clock" id="clock">05:00</div>
+    <div class="hint" id="subtext">Gör dig redo – tryck på Starta när du är på löpbandet</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="next"><span class="hint">NÄSTA MOMENT</span><strong id="next">Löpning · 01:10</strong></div>
+  </section>
+  <section class="stats">
+    <div class="stat"><span>BLOCK / REPETITION</span><strong id="rep">Uppvärmning</strong></div>
+    <div class="stat"><span>ÅTERSTÅENDE TOTALT</span><strong id="remaining">29:00</strong></div>
+  </section>
+  <div class="controls">
+    <button id="start">Starta passet</button>
+    <button class="alt" id="skip">Nästa moment →</button>
+  </div>
+  <div class="secondary">
+    <button id="reset">Börja om</button>
+    <button id="sound">Ljud: på</button>
+  </div>
+  <section class="panel details">
+    <div class="eyebrow">PASSÖVERSIKT</div>
+    <div id="overview"></div>
+  </section>
+  <button class="secondary back" id="back">← Tillbaka till passmenyn</button>
+  <footer>Håll telefonen synlig. Skärmen försöker hållas tänd under passet.</footer>
 </section>
-<div class="controls">
-  <button id="start">Starta passet</button>
-  <button class="alt" id="skip">Nästa moment →</button>
-</div>
-<div class="secondary">
-  <button id="reset">Börja om</button>
-  <button id="sound">Ljud: på</button>
-</div>
-<section class="panel details">
-  <div class="eyebrow">PASSÖVERSIKT</div>
-  <div class="row" data-block="0"><span>Uppvärmning · promenad</span><b>05:00</b></div>
-  <div class="row" data-block="1"><span>Block 1 · 5 × 70 / 20 sek</span><b>07:30</b></div>
-  <div class="row" data-block="2"><span>Block 2 · 5 × 50 / 20 sek</span><b>05:50</b></div>
-  <div class="row" data-block="3"><span>Aktiv vila · promenad</span><b>02:00</b></div>
-  <div class="row" data-block="4"><span>Block 3 · 5 × 30 / 20 sek</span><b>04:10</b></div>
-  <div class="row" data-block="5"><span>Block 4 · 5 × 20 / 10 sek</span><b>02:30</b></div>
-  <div class="row" data-block="6"><span>Block 5 · 4 × 10 / 20 sek</span><b>02:00</b></div>
-</section>
-<footer>Håll telefonen synlig. Skärmen försöker hållas tänd under passet.</footer>
 </main>
 <script>
-const plan = [
- {kind:"walk",name:"PROMENAD",label:"UPPVÄRMNING",duration:300,block:0,rep:"Uppvärmning"},
- ...Array.from({length:5},(_,i)=>[{kind:"run",name:"LÖPNING",label:"BLOCK 1",duration:70,block:1,rep:`${i+1} / 5`},{kind:"rest",name:"VILA",label:"BLOCK 1",duration:20,block:1,rep:`${i+1} / 5`}]).flat(),
- ...Array.from({length:5},(_,i)=>[{kind:"run",name:"LÖPNING",label:"BLOCK 2",duration:50,block:2,rep:`${i+1} / 5`},{kind:"rest",name:"VILA",label:"BLOCK 2",duration:20,block:2,rep:`${i+1} / 5`}]).flat(),
- {kind:"walk",name:"AKTIV VILA",label:"ÅTERHÄMTNING",duration:120,block:3,rep:"Promenad"},
- ...Array.from({length:5},(_,i)=>[{kind:"run",name:"LÖPNING",label:"BLOCK 3",duration:30,block:4,rep:`${i+1} / 5`},{kind:"rest",name:"VILA",label:"BLOCK 3",duration:20,block:4,rep:`${i+1} / 5`}]).flat(),
- ...Array.from({length:5},(_,i)=>[{kind:"run",name:"LÖPNING",label:"BLOCK 4",duration:20,block:5,rep:`${i+1} / 5`},{kind:"rest",name:"VILA",label:"BLOCK 4",duration:10,block:5,rep:`${i+1} / 5`}]).flat(),
- ...Array.from({length:4},(_,i)=>[{kind:"run",name:"LÖPNING",label:"BLOCK 5",duration:10,block:6,rep:`${i+1} / 4`},{kind:"rest",name:"VILA",label:"BLOCK 5",duration:20,block:6,rep:`${i+1} / 4`}]).flat()
+const passes = [
+ {name:"Grundpass",desc:"Det ursprungliga passet med fem intervallblock.",warm:300,active:120,blocks:[[5,70,20],[5,50,20],[5,30,20],[5,20,10],[4,10,20]]},
+ {name:"Mellanpass",desc:"Längre löpintervaller och två extra block.",warm:300,active:120,blocks:[[5,90,20],[5,70,20],[5,50,20],[5,30,10],[4,20,20],[4,10,20]]},
+ {name:"Långpass",desc:"Det längsta passet med sju intervallblock.",warm:300,active:120,blocks:[[5,110,20],[5,90,20],[5,70,20],[5,50,20],[5,30,10],[4,20,20],[4,10,20]]}
 ];
-const total=plan.reduce((s,x)=>s+x.duration,0);
-let index=0, elapsed=0, running=false, endAt=0, raf=null, soundOn=true, audio=null, wake=null, lastSecond=-1;
-const $=id=>document.getElementById(id);
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`};
-function currentElapsed(){return running?Math.min(plan[index].duration,Math.max(0,plan[index].duration-(endAt-Date.now())/1000)):elapsed}
-function beep(freq=880,dur=.12){if(!soundOn)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.18,audio.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur+.02)}catch(e){}}
-function render(){
- const step=plan[index], e=currentElapsed(), left=step?Math.max(0,step.duration-e):0;
- document.body.className=step?step.kind:"done";
- $("phaseLabel").textContent=step?step.label:"PASS KLART";
- $("phase").textContent=step?step.name:"BRA JOBBAT!";
- $("clock").textContent=step?fmt(left):"00:00";
- $("subtext").textContent=!step?"Du har genomfört hela passet.":running?"Håll rytmen – nästa moment startar automatiskt.":index===0&&elapsed===0?"Gör dig redo – tryck på Starta när du är på löpbandet": "Pausad";
- $("bar").style.width=step?`${e/step.duration*100}%`:"100%";
- const next=plan[index+1];$("next").textContent=next?`${next.name==="PROMENAD"?"Promenad":next.name.charAt(0)+next.name.slice(1).toLowerCase()} · ${fmt(next.duration)}`:"Passet avslutas";
- $("rep").textContent=step?step.rep:"Klart";
- const remaining=step?Math.max(0,total-plan.slice(0,index).reduce((s,x)=>s+x.duration,0)-e):0;
- $("remaining").textContent=fmt(remaining);
- document.querySelectorAll(".row").forEach((r,i)=>{r.classList.toggle("current",!!step&&Number(r.dataset.block)===step.block);r.classList.toggle("done",!step||Number(r.dataset.block)<step.block)});
- $("start").textContent=running?"Pausa":index>=plan.length?"Klart":elapsed>0?"Fortsätt":"Starta passet";
- $("start").disabled=index>=plan.length;
- $("skip").disabled=index>=plan.length;
+function buildSteps(p){
+ const a=[{kind:"walk",name:"PROMENAD",label:"UPPVÄRMNING",duration:p.warm,block:0,rep:"Uppvärmning",summary:"Uppvärmning · promenad"}];
+ let displayBlock=0;
+ p.blocks.forEach((b,i)=>{
+   if(i===2 && p.active){a.push({kind:"walk",name:"AKTIV VILA",label:"ÅTERHÄMTNING",duration:p.active,block:displayBlock+1,rep:"Promenad",summary:"Aktiv vila · promenad"});displayBlock++}
+   displayBlock++;
+   for(let r=1;r<=b[0];r++){
+     a.push({kind:"run",name:"LÖPNING",label:`BLOCK ${i+1}`,duration:b[1],block:displayBlock,rep:`${r} / ${b[0]}`,summary:`Block ${i+1} · ${b[0]} × ${b[1]}/${b[2]} sek`});
+     a.push({kind:"rest",name:"VILA",label:`BLOCK ${i+1}`,duration:b[2],block:displayBlock,rep:`${r} / ${b[0]}`,summary:`Block ${i+1} · ${b[0]} × ${b[1]}/${b[2]} sek`});
+   }
+ });
+ return a;
 }
-function advance(){index++;elapsed=0;if(index>=plan.length){running=false;releaseWake();beep(1046,.35);render();return}beep(plan[index].kind==="run"?1046:660,.16);render();if(running){endAt=Date.now()+plan[index].duration*1000}}
-function tick(){if(!running)return;let now=Date.now(),left=(endAt-now)/1000;if(left<=0){advance();if(running)tick();return}let sec=Math.ceil(left);if(sec!==lastSecond){lastSecond=sec;render();if(sec<=3&&sec>0)beep(520,.06)}raf=requestAnimationFrame(tick)}
-async function requestWake(){try{if("wakeLock"in navigator)wake=await navigator.wakeLock.request("screen")}catch(e){}}
+function total(p){return buildSteps(p).reduce((s,x)=>s+x.duration,0)}
+function intervalCount(p){return p.blocks.reduce((s,b)=>s+b[0],0)}
+const $=id=>document.getElementById(id);
+let passIndex=0,steps=[],index=0,elapsed=0,running=false,endAt=0,raf=null,soundOn=true,audio=null,wake=null,lastSecond=-1;
+function renderMenu(){
+ $("passList").innerHTML="";
+ passes.forEach((p,i)=>{
+  const card=document.createElement("article");card.className="pass-card";
+  const mins=fmt(total(p));
+  card.innerHTML=`<div class="pass-top"><span class="pass-number">PASS ${i+1}</span><span class="pass-time">${mins} · ${intervalCount(p)} intervaller</span></div><h2>${p.name}</h2><p>${p.desc}</p><p>${p.blocks.length} intervallblock · 5 min uppvärmning</p><button type="button" data-pass="${i}">Välj pass →</button>`;
+  card.querySelector("button").addEventListener("click",()=>selectPass(i));
+  $("passList").appendChild(card);
+ });
+}
+function selectPass(i){
+ stopTimer();passIndex=i;steps=buildSteps(passes[i]);index=0;elapsed=0;lastSecond=-1;
+ $("menu").classList.add("hidden");$("workout").classList.remove("hidden");$("headerTag").textContent=passes[i].name.toUpperCase();
+ renderOverview();render();
+}
+function renderOverview(){
+ const groups=[];
+ steps.forEach((s,i)=>{if(!groups.length||groups[groups.length-1].key!==s.block){groups.push({key:s.block,label:s.summary,first:i,last:i})}else groups[groups.length-1].last=i});
+ $("overview").innerHTML=groups.map(g=>`<div class="row" data-block="${g.key}"><span>${g.label}</span><b>${fmt(steps.slice(g.first,g.last+1).reduce((v,x)=>v+x.duration,0))}</b></div>`).join("");
+}
+function currentElapsed(){return running?Math.min(steps[index].duration,Math.max(0,steps[index].duration-(endAt-Date.now())/1000)):elapsed}
+function beep(freq=880,dur=.12){if(!soundOn)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.16,audio.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur+.02)}catch(e){}}
+function render(){
+ const s=steps[index],e=s?currentElapsed():0,left=s?Math.max(0,s.duration-e):0;
+ document.body.className=s?s.kind:"done";
+ $("phaseLabel").textContent=s?s.label:"PASS KLART";$("phase").textContent=s?s.name:"BRA JOBBAT!";
+ $("clock").textContent=s?fmt(left):"00:00";
+ $("subtext").textContent=!s?"Du har genomfört hela passet.":running?"Håll rytmen – nästa moment startar automatiskt.":(index===0&&elapsed===0)?"Gör dig redo – tryck på Starta när du är på löpbandet":"Pausad";
+ $("bar").style.width=s?`${e/s.duration*100}%`:"100%";
+ const n=steps[index+1];$("next").textContent=n?`${n.name==="PROMENAD"?"Promenad":n.name.charAt(0)+n.name.slice(1).toLowerCase()} · ${fmt(n.duration)}`:"Passet avslutas";
+ $("rep").textContent=s?s.rep:"Klart";
+ const rem=s?Math.max(0,total(passes[passIndex])-steps.slice(0,index).reduce((v,x)=>v+x.duration,0)-e):0;
+ $("remaining").textContent=fmt(rem);
+ document.querySelectorAll("#overview .row").forEach(r=>{const b=Number(r.dataset.block);r.classList.toggle("current",!!s&&b===s.block);r.classList.toggle("done",!s||b<s.block)});
+ $("start").textContent=running?"Pausa":index>=steps.length?"Klart":elapsed>0?"Fortsätt":"Starta passet";
+ $("start").disabled=index>=steps.length;$("skip").disabled=index>=steps.length;
+}
 function releaseWake(){if(wake){wake.release().catch(()=>{});wake=null}}
-function startPause(){if(index>=plan.length)return;if(!running){if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}running=true;endAt=Date.now()+(elapsed?plan[index].duration-elapsed:plan[index].duration)*1000;requestWake();beep(880,.1);lastSecond=-1;tick()}else{elapsed=currentElapsed();running=false;cancelAnimationFrame(raf);releaseWake()}render()}
-function reset(){running=false;cancelAnimationFrame(raf);releaseWake();index=0;elapsed=0;lastSecond=-1;render()}
+function stopTimer(){running=false;if(raf)cancelAnimationFrame(raf);releaseWake()}
+async function requestWake(){try{if("wakeLock"in navigator)wake=await navigator.wakeLock.request("screen")}catch(e){}}
+function advance(){
+ index++;elapsed=0;lastSecond=-1;
+ if(index>=steps.length){stopTimer();beep(1046,.35);render();return}
+ beep(steps[index].kind==="run"?1046:660,.16);render();
+ if(running)endAt=Date.now()+steps[index].duration*1000;
+}
+function tick(){
+ if(!running)return;
+ const left=(endAt-Date.now())/1000;
+ if(left<=0){advance();if(running)tick();return}
+ const sec=Math.ceil(left);
+ if(sec!==lastSecond){lastSecond=sec;render();if(sec<=3&&sec>0)beep(520,.06)}
+ raf=requestAnimationFrame(tick);
+}
+function startPause(){
+ if(index>=steps.length)return;
+ if(!running){
+  if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}
+  running=true;endAt=Date.now()+(elapsed?steps[index].duration-elapsed:steps[index].duration)*1000;
+  requestWake();beep(880,.1);lastSecond=-1;tick();
+ }else{elapsed=currentElapsed();stopTimer()}
+ render();
+}
+function reset(){stopTimer();index=0;elapsed=0;lastSecond=-1;render()}
 $("start").addEventListener("click",startPause);
-$("skip").addEventListener("click",()=>{if(index<plan.length){if(running){advance();if(running){endAt=Date.now()+plan[index].duration*1000;tick()}}else advance()}});
+$("skip").addEventListener("click",()=>{if(index<steps.length){if(running){advance();if(running){endAt=Date.now()+steps[index].duration*1000;tick()}}else advance()}});
 $("reset").addEventListener("click",reset);
 $("sound").addEventListener("click",()=>{soundOn=!soundOn;$("sound").textContent=`Ljud: ${soundOn?"på":"av"}`;if(soundOn)beep()});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&running){let left=(endAt-Date.now())/1000;if(left<=0){advance();if(running){endAt=Date.now()+plan[index].duration*1000;tick()}}else requestWake()}});
-render();
+$("back").addEventListener("click",()=>{stopTimer();$("workout").classList.add("hidden");$("menu").classList.remove("hidden");$("headerTag").textContent="VÄLJ PASS"});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&running){const left=(endAt-Date.now())/1000;if(left<=0){advance();if(running){endAt=Date.now()+steps[index].duration*1000;tick()}}else requestWake()}});
+renderMenu();
 if("serviceWorker"in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html>
