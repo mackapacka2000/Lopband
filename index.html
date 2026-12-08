@@ -96,7 +96,7 @@ body.mc-hold .mcgill-exercise{color:var(--green)}body.mc-rest .mcgill-exercise{c
     <div class="mcgill-list">
       <div class="row"><span><b>1. Modified Curl-Up</b><br>Kontrollerade håll och kort vila</span><b>01</b></div>
       <div class="row"><span><b>2. Side Bridge</b><br>Vänster och höger sida</span><b>02</b></div>
-      <div class="row"><span><b>3. Bird Dog</b><br>Växelvis sida</span><b>03</b></div>
+      <div class="row"><span><b>3. Bird Dog</b><br>6 set vänster, därefter 6 set höger</span><b>03</b></div>
     </div>
   </section>
   <button class="secondary back" id="mcgillBack">← Tillbaka till huvudmenyn</button>
@@ -231,11 +231,13 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 const mcgillPlan = [
   {type:"exercise",name:"MODIFIED CURL-UP",side:"",reps:5,hold:10,rest:5},
   {type:"transition",name:"ÖVERGÅNG",seconds:15,note:"Förbered Side Bridge"},
-  {type:"exercise",name:"SIDE BRIDGE",side:"VÄNSTER SIDA",reps:3,hold:10,rest:5},
-  {type:"switch",name:"BYT SIDA",seconds:0,note:"Nu börjar höger sida"},
-  {type:"exercise",name:"SIDE BRIDGE",side:"HÖGER SIDA",reps:3,hold:10,rest:5},
+  {type:"exercise",name:"SIDE BRIDGE",side:"VÄNSTER SIDA",reps:6,hold:10,rest:10},
+  {type:"switch",name:"BYT SIDA",seconds:0,note:"Side Bridge klar på vänster sida. Nu börjar höger sida"},
+  {type:"exercise",name:"SIDE BRIDGE",side:"HÖGER SIDA",reps:6,hold:10,rest:10},
   {type:"transition",name:"ÖVERGÅNG",seconds:15,note:"Förbered Bird Dog"},
-  {type:"exercise",name:"BIRD DOG",side:"VÄNSTER / HÖGER",reps:5,hold:10,rest:5},
+  {type:"exercise",name:"BIRD DOG",side:"VÄNSTER SIDA",reps:6,hold:10,rest:5},
+  {type:"switch",name:"BYT SIDA",seconds:0,note:"Bird Dog klar på vänster sida. Nu börjar höger sida"},
+  {type:"exercise",name:"BIRD DOG",side:"HÖGER SIDA",reps:6,hold:10,rest:5},
   {type:"finish",name:"TRÄNINGEN KLAR",seconds:0,note:"Du har genomfört McGill 3"}
 ];
 let mcSteps=[],mcIndex=0,mcElapsed=0,mcRunning=false,mcEndAt=0,mcRaf=null,mcSoundOn=true,mcLast=-1,mcAudio=null;
@@ -244,9 +246,9 @@ function buildMcGillSteps(){
  const out=[{type:"countdown",name:"GÖR DIG REDO",seconds:3,note:"McGill 3 börjar"}];
  mcgillPlan.forEach(item=>{
   if(item.type==="exercise"){
-   const totalReps=item.name==="BIRD DOG"?item.reps*2:item.reps;
+   const totalReps=item.reps;
    for(let r=1;r<=totalReps;r++){
-    const side=item.name==="BIRD DOG"?(r%2?"VÄNSTER SIDA":"HÖGER SIDA"):item.side;
+    const side=item.side;
     out.push({type:"hold",name:item.name,side,seconds:item.hold,rep:r,total:totalReps,note:"Håll positionen med kontroll"});
     if(r<totalReps)out.push({type:"rest",name:"VILA",side,seconds:item.rest,rep:r,total:totalReps,note:"Slappna av inför nästa repetition"});
    }
