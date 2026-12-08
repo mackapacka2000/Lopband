@@ -30,6 +30,25 @@ body.run .phase{color:var(--green)}body.rest .phase{color:var(--blue)}body.walk 
 .pass-list{display:flex;flex-direction:column;gap:13px}.pass-card{border:1px solid #405761;background:linear-gradient(145deg,#203944,#182831);border-radius:21px;padding:18px;display:flex;flex-direction:column;gap:9px}.pass-card:nth-child(2){background:linear-gradient(145deg,#243d4c,#1a2c36)}.pass-card:nth-child(3){background:linear-gradient(145deg,#3a344b,#242638)}
 .pass-top{display:flex;justify-content:space-between;align-items:center}.pass-number{font-size:11px;font-weight:850;letter-spacing:.14em;color:#c2d2d8}.pass-time{font-size:12px;color:#d0dce0;border:1px solid #637984;border-radius:99px;padding:5px 9px}.pass-card h2{margin:0;font-size:24px}.pass-card p{margin:0;color:#c3d2d8;font-size:13px;line-height:1.45}.pass-card button{width:100%;margin-top:4px}
 .back{background:transparent!important;color:#d6e1e4!important;border:1px solid #49616b!important}
+
+/* McGill 3 – separat modul */
+.mcgill-card{background:linear-gradient(145deg,#29483f,#1a302f);border-color:#52796b}
+.mcgill-card button{background:#9be2bd}
+.mcgill-intro{color:#c6d8d1;font-size:14px;line-height:1.55}
+.mcgill-actions{display:flex;gap:10px;align-items:stretch;margin-top:12px}
+.mcgill-actions #mcgillStart,.mcgill-actions .mcgill-video{width:50%;min-width:0;min-height:58px;box-sizing:border-box;margin:0}
+.mcgill-video{display:flex;align-items:center;justify-content:center;gap:8px;color:#ffd2d2;text-decoration:none;border:1px solid #765252;border-radius:14px;padding:10px 8px;font-size:13px;font-weight:750;background:#382b30;text-align:center}
+.mcgill-video:active{transform:scale(.99)}
+@media(max-width:360px){.mcgill-actions{gap:7px}.mcgill-actions #mcgillStart,.mcgill-actions .mcgill-video{font-size:12px;padding-left:5px;padding-right:5px}}
+.mcgill-stage{font-size:12px;letter-spacing:.13em;color:var(--muted);font-weight:800}
+.mcgill-clock{font-size:clamp(76px,21vw,112px);font-weight:800;letter-spacing:-.07em;line-height:1.05;margin:12px 0;font-variant-numeric:tabular-nums}
+.mcgill-instruction{font-size:14px;color:var(--muted);min-height:40px;line-height:1.45}
+.mcgill-exercise{font-size:clamp(25px,7vw,34px);font-weight:850;margin:8px 0}
+.mcgill-list{display:flex;flex-direction:column;gap:8px}
+.mcgill-list .row{gap:10px}
+.mcgill-list .row span{line-height:1.35}
+body.mc-hold .mcgill-exercise{color:var(--green)}body.mc-rest .mcgill-exercise{color:var(--blue)}body.mc-transition .mcgill-exercise{color:var(--orange)}body.mc-countdown .mcgill-clock{color:var(--green)}body.mc-finished .mcgill-exercise{color:var(--green)}
+
 </style>
 </head>
 <body class="walk">
@@ -39,7 +58,49 @@ body.run .phase{color:var(--green)}body.rest .phase{color:var(--blue)}body.walk 
 <section id="menu">
   <div class="menu-title"><h1>DITT TRÄNINGSPASS</h1><p>VÄLJ NIVÅ OCH KOM IGÅNG</p></div>
   <div class="pass-list" id="passList"></div>
+  <article class="pass-card mcgill-card">
+    <div class="pass-top"><span class="pass-number">BÅLSTABILITET</span><span class="pass-time">3 övningar</span></div>
+    <h2>McGill 3</h2>
+    <p>Tre övningar för bålens stabilitet: Modified Curl-Up, Side Bridge och Bird Dog. Ett separat träningsprogram, fristående från löppassen.</p>
+    <button type="button" id="openMcGill">Öppna McGill 3 →</button>
+  </article>
   <footer>Välj ett pass för att se intervallerna och starta timern.</footer>
+</section>
+
+<section id="mcgill" class="hidden">
+  <section class="panel center">
+    <div class="eyebrow">BÅLSTABILITETSPROGRAM</div>
+    <div class="phase">McGill 3</div>
+    <p class="mcgill-intro">Ett guidat pass med tre övningar: Modified Curl-Up, Side Bridge och Bird Dog. Följ ljudsignalerna för att veta när du ska hålla, vila och byta moment.</p>
+    <div class="mcgill-actions">
+      <button id="mcgillStart" style="border:0;border-radius:15px;padding:12px 8px;font-size:14px;font-weight:800;color:#102027;background:var(--green);min-height:58px">STARTA TRÄNING</button>
+      <a class="mcgill-video" href="https://youtu.be/2_e4I-brfqs?is=FajgK21s2xQEC" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> SE INSTRUKTIONSFILM</a>
+    </div>
+    <p class="hint">Filmen öppnas separat. Du kan sedan återvända hit och starta träningen.</p>
+  </section>
+  <section id="mcgillTimer" class="panel center hidden" aria-live="polite">
+    <div class="mcgill-stage" id="mcgillStage">FÖRBEREDELSE</div>
+    <div class="mcgill-exercise" id="mcgillExercise">Gör dig redo</div>
+    <div class="mcgill-clock" id="mcgillClock">3</div>
+    <div class="mcgill-instruction" id="mcgillInstruction">Träningen börjar om</div>
+    <div class="progress"><div class="bar" id="mcgillBar"></div></div>
+    <div class="hint" id="mcgillCounter"> </div>
+  </section>
+  <div id="mcgillControls" class="controls hidden">
+    <button id="mcgillPause">Pausa</button>
+    <button class="alt" id="mcgillSkip">Nästa moment →</button>
+  </div>
+  <div id="mcgillSecondary" class="secondary hidden"><button id="mcgillRestart">Börja om</button><button id="mcgillSound">Ljud: på</button></div>
+  <section class="panel details">
+    <div class="eyebrow">ÖVNINGAR I PASSET</div>
+    <div class="mcgill-list">
+      <div class="row"><span><b>1. Modified Curl-Up</b><br>Kontrollerade håll och kort vila</span><b>01</b></div>
+      <div class="row"><span><b>2. Side Bridge</b><br>Vänster och höger sida</span><b>02</b></div>
+      <div class="row"><span><b>3. Bird Dog</b><br>Växelvis sida</span><b>03</b></div>
+    </div>
+  </section>
+  <button class="secondary back" id="mcgillBack">← Tillbaka till huvudmenyn</button>
+  <footer>Lyssna på ljudsignalerna. Anpassa övningarna efter din egen förmåga.</footer>
 </section>
 
 <section id="workout" class="hidden">
@@ -165,6 +226,88 @@ $("reset").addEventListener("click",reset);
 $("sound").addEventListener("click",()=>{soundOn=!soundOn;$("sound").textContent=`Ljud: ${soundOn?"på":"av"}`;if(soundOn)beep()});
 $("back").addEventListener("click",()=>{stopTimer();$("workout").classList.add("hidden");$("menu").classList.remove("hidden");$("headerTag").textContent="VÄLJ PASS"});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&running){const left=(endAt-Date.now())/1000;if(left<=0){advance();if(running){endAt=Date.now()+steps[index].duration*1000;tick()}}else requestWake()}});
+
+// McGill 3 körs i en egen timer och påverkar inte löppassens timer eller passdata.
+const mcgillPlan = [
+  {type:"exercise",name:"MODIFIED CURL-UP",side:"",reps:5,hold:10,rest:5},
+  {type:"transition",name:"ÖVERGÅNG",seconds:15,note:"Förbered Side Bridge"},
+  {type:"exercise",name:"SIDE BRIDGE",side:"VÄNSTER SIDA",reps:3,hold:10,rest:5},
+  {type:"switch",name:"BYT SIDA",seconds:0,note:"Nu börjar höger sida"},
+  {type:"exercise",name:"SIDE BRIDGE",side:"HÖGER SIDA",reps:3,hold:10,rest:5},
+  {type:"transition",name:"ÖVERGÅNG",seconds:15,note:"Förbered Bird Dog"},
+  {type:"exercise",name:"BIRD DOG",side:"VÄNSTER / HÖGER",reps:5,hold:10,rest:5},
+  {type:"finish",name:"TRÄNINGEN KLAR",seconds:0,note:"Du har genomfört McGill 3"}
+];
+let mcSteps=[],mcIndex=0,mcElapsed=0,mcRunning=false,mcEndAt=0,mcRaf=null,mcSoundOn=true,mcLast=-1,mcAudio=null;
+const mc$=id=>document.getElementById(id);
+function buildMcGillSteps(){
+ const out=[{type:"countdown",name:"GÖR DIG REDO",seconds:3,note:"McGill 3 börjar"}];
+ mcgillPlan.forEach(item=>{
+  if(item.type==="exercise"){
+   const totalReps=item.name==="BIRD DOG"?item.reps*2:item.reps;
+   for(let r=1;r<=totalReps;r++){
+    const side=item.name==="BIRD DOG"?(r%2?"VÄNSTER SIDA":"HÖGER SIDA"):item.side;
+    out.push({type:"hold",name:item.name,side,seconds:item.hold,rep:r,total:totalReps,note:"Håll positionen med kontroll"});
+    if(r<totalReps)out.push({type:"rest",name:"VILA",side,seconds:item.rest,rep:r,total:totalReps,note:"Slappna av inför nästa repetition"});
+   }
+  }else if(item.type==="transition")out.push(item);
+  else if(item.type==="switch")out.push(item);
+  else out.push(item);
+ });
+ return out;
+}
+function mcBeep(freq=880,dur=.13,count=1){
+ if(!mcSoundOn)return;
+ try{mcAudio ||= new (window.AudioContext||window.webkitAudioContext)();if(mcAudio.state==="suspended")mcAudio.resume();for(let i=0;i<count;i++){const o=mcAudio.createOscillator(),g=mcAudio.createGain(),t=mcAudio.currentTime+i*.19;o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.17,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(mcAudio.destination);o.start(t);o.stop(t+dur+.02)}}catch(e){}
+}
+function mcStop(){mcRunning=false;if(mcRaf)cancelAnimationFrame(mcRaf);}
+function mcCurrentElapsed(){return mcRunning&&mcSteps[mcIndex]?Math.min(mcSteps[mcIndex].seconds,Math.max(0,mcSteps[mcIndex].seconds-(mcEndAt-Date.now())/1000)):mcElapsed}
+function mcRender(){
+ const s=mcSteps[mcIndex];const elapsed=s?mcCurrentElapsed():0;const left=s?Math.max(0,s.seconds-elapsed):0;
+ document.body.className=s?(s.type==="hold"?"mc-hold":s.type==="rest"?"mc-rest":s.type==="transition"?"mc-transition":s.type==="countdown"?"mc-countdown":"mc-finished"):"mc-finished";
+ mc$("mcgillStage").textContent=!s?"AVSLUTAT":s.type==="hold"?"HÅLL POSITIONEN":s.type==="rest"?"VILA":s.type==="transition"?"ÖVERGÅNG":s.type==="switch"?"SIDBYTE":s.type==="countdown"?"NEDRÄKNING":"KLART";
+ mc$("mcgillExercise").textContent=s?(s.side?`${s.name} · ${s.side}`:s.name):"BRA JOBBAT!";
+ mc$("mcgillClock").textContent=s&&s.type!=="switch"&&s.type!=="finish"?String(Math.ceil(left)):"✓";
+ mc$("mcgillInstruction").textContent=!s?"Du har genomfört hela McGill 3.":s.note||"";
+ mc$("mcgillBar").style.width=s&&s.seconds?`${elapsed/s.seconds*100}%`:"100%";
+ mc$("mcgillCounter").textContent=s&&s.rep?`Repetition ${s.rep} av ${s.total}`:" ";
+ mc$("mcgillPause").textContent=mcRunning?"Pausa":"Fortsätt";
+ mc$("mcgillPause").disabled=!s||s.type==="switch"||s.type==="finish";
+ mc$("mcgillSkip").disabled=!s;
+}
+function mcAdvance(){
+ mcIndex++;mcElapsed=0;mcLast=-1;
+ if(mcIndex>=mcSteps.length){mcStop();mcBeep(1046,.28,2);mcRender();return}
+ const s=mcSteps[mcIndex];
+ if(s.type==="hold")mcBeep(1046,.14);else if(s.type==="rest")mcBeep(620,.16);else if(s.type==="switch"||s.type==="finish")mcBeep(1046,.22,2);else if(s.type==="transition")mcBeep(740,.2);
+ mcRender();
+ if(s.type==="switch"){mcAdvance();return}
+ if(s.type==="finish"){mcStop();mcIndex=mcSteps.length;mcRender();return}
+ if(mcRunning)mcEndAt=Date.now()+s.seconds*1000;
+}
+function mcTick(){
+ if(!mcRunning)return;const s=mcSteps[mcIndex];if(!s){mcStop();mcRender();return}
+ const left=(mcEndAt-Date.now())/1000;
+ if(left<=0){mcAdvance();if(mcRunning)mcTick();return}
+ const sec=Math.ceil(left);if(sec!==mcLast){mcLast=sec;mcRender();if(sec<=3&&sec>0)mcBeep(480,.055)}
+ mcRaf=requestAnimationFrame(mcTick);
+}
+function mcStart(){
+ mcSteps=buildMcGillSteps();mcIndex=0;mcElapsed=0;mcLast=-1;mcRunning=false;
+ mc$("mcgillTimer").classList.remove("hidden");mc$("mcgillControls").classList.remove("hidden");mc$("mcgillSecondary").classList.remove("hidden");mc$("mcgillStart").classList.add("hidden");
+ try{mcAudio=new (window.AudioContext||window.webkitAudioContext)();mcAudio.resume()}catch(e){}
+ mcRunning=true;mcEndAt=Date.now()+3000;mcRender();mcTick();
+}
+function mcPause(){if(!mcSteps[mcIndex])return;if(mcRunning){mcElapsed=mcCurrentElapsed();mcStop()}else{const s=mcSteps[mcIndex];mcRunning=true;mcEndAt=Date.now()+(s.seconds-mcElapsed)*1000;mcLast=-1;mcTick()}mcRender()}
+function mcReset(){mcStop();mcIndex=0;mcElapsed=0;mcLast=-1;mcSteps=buildMcGillSteps();mcRunning=true;mcEndAt=Date.now()+3000;mcRender();mcTick()}
+mc$("openMcGill").addEventListener("click",()=>{mc$("menu").classList.add("hidden");mc$("workout").classList.add("hidden");mc$("mcgill").classList.remove("hidden");mc$("headerTag").textContent="MCGILL 3"});
+mc$("mcgillStart").addEventListener("click",mcStart);
+mc$("mcgillPause").addEventListener("click",mcPause);
+mc$("mcgillSkip").addEventListener("click",()=>{if(mcSteps[mcIndex]){mcAdvance();if(mcRunning){mcEndAt=Date.now()+mcSteps[mcIndex].seconds*1000;mcTick()}}});
+mc$("mcgillRestart").addEventListener("click",mcReset);
+mc$("mcgillSound").addEventListener("click",()=>{mcSoundOn=!mcSoundOn;mc$("mcgillSound").textContent=`Ljud: ${mcSoundOn?"på":"av"}`;if(mcSoundOn)mcBeep()});
+mc$("mcgillBack").addEventListener("click",()=>{mcStop();mc$("mcgill").classList.add("hidden");mc$("menu").classList.remove("hidden");mc$("headerTag").textContent="VÄLJ PASS";document.body.className="walk"});
+
 renderMenu();
 if("serviceWorker"in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
